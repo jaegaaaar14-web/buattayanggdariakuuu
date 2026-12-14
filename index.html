@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun! 🌹✨</title>
+  <style>
+    :root {
+      --pink-glass: rgba(255, 228, 240, 0.34);
+      --pink-glass-strong: rgba(255, 213, 233, 0.48);
+      --pink-border: rgba(249, 168, 212, 0.52);
+      --primary: #f472b6;
+      --primary-deep: #db2777;
+      --text-main: #fff1f9;
+      --text-muted: #fbcfe8;
+      --shadow-pink: 0 24px 60px rgba(244, 114, 182, 0.22);
+      --wish-bg-photo: url("https://placehold.co/960x540/fbcfe8/831843?text=Foto+Dia+Sebagai+Background");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      min-height: 100vh;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      overflow-x: hidden;
+      position: relative;
+      background: #1a1033;
+    }
+
+    /* Latar Belakang Bergerak: Langit Ketenangan Malam & Perkebunan Bunga Mawar Indah */
+    .rose-night-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        #120c2b 0%,
+        #24144c 34%,
+        #4c1d57 58%,
+        #3a1438 59%,
+        #5b1846 82%,
+        #390d2c 100%
+      );
+      transition: background 0.6s ease;
+    }
+
+    .rose-night-bg.theme-senja {
+      background: linear-gradient(
+        180deg,
+        #2b123a 0%,
+        #6b1d4a 36%,
+        #be3468 58%,
+        #6e1a44 59%,
+        #8f2258 82%,
+        #4a102d 100%
+      );
+    }
+
+    .rose-night-bg.theme-embun {
+      background: linear-gradient(
+        180deg,
+        #0f1c3f 0%,
+        #22275e 36%,
+        #532b66 58%,
+        #2b244d 59%,
+        #472c5e 82%,
+        #241436 100%
+      );
+    }
+
+    /* Elemen Video / Gambar Kustom Jika Di-upload Pengguna */
+    .custom-bg-media {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+      display: none;
+      opacity: 0.78;
+    }
+
+    .custom-bg-media.active {
+      display: block;
+    }
+
+    .night-stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 14%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1.5px 1.5px at 28% 24%, rgba(251, 207, 232, 0.85), transparent),
+        radial-gradient(2.2px 2.2px at 47% 11%, rgba(255, 255, 255, 0.95), transparent),
+        radial-gradient(1.5px 1.5px at 64% 21%, rgba(254, 240, 138, 0.85), transparent),
+        radial-gradient(2px 2px at 81% 15%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1.8px 1.8px at 91% 29%, rgba(251, 207, 232, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 19% 38%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(2px 2px at 73% 35%, rgba(255, 255, 255, 0.8), transparent);
+      animation: starTwinkle 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes starTwinkle {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    .crescent-moon {
+      position: absolute;
+      top: 7%;
+      right: 11%;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      box-shadow: -18px 10px 0 0 #fef08a;
+      filter: drop-shadow(0 0 22px rgba(254, 240, 138, 0.45));
+      animation: moonFloat 9s ease-in-out infinite;
+    }
+
+    @keyframes moonFloat {
+      0%, 100% { transform: translateY(0px) rotate(-8deg); }
+      50% { transform: translateY(-10px) rotate(-2deg); }
+    }
+
+    .night-mist {
+      position: absolute;
+      left: -20%;
+      right: -20%;
+      top: 46%;
+      height: 110px;
+      background: radial-gradient(ellipse at center, rgba(249, 168, 212, 0.22), transparent 72%);
+      animation: mistDrift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes mistDrift {
+      0% { transform: translateX(-4%); }
+      100% { transform: translateX(4%); }
+    }
+
+    /* Perkebunan Bunga Mawar Bergerak di Bawah */
+    .rose-garden-field {
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: 0;
+      height: 41%;
+      background:
+        radial-gradient(circle at 10% 32%, rgba(244, 63, 94, 0.78) 0 11px, rgba(190, 24, 93, 0.4) 13px, transparent 15px),
+        radial-gradient(circle at 23% 56%, rgba(251, 113, 133, 0.82) 0 12px, rgba(157, 23, 77, 0.45) 14px, transparent 16px),
+        radial-gradient(circle at 39% 28%, rgba(236, 72, 153, 0.8) 0 10px, rgba(131, 24, 67, 0.4) 12px, transparent 14px),
+        radial-gradient(circle at 55% 48%, rgba(244, 63, 94, 0.78) 0 13px, rgba(190, 24, 93, 0.45) 15px),
+        radial-gradient(circle at 72% 33%, rgba(251, 207, 232, 0.82) 0 10px, rgba(219, 39, 119, 0.4) 12px, transparent 14px),
+        radial-gradient(circle at 87% 54%, rgba(244, 63, 94, 0.85) 0 12px, rgba(157, 23, 77, 0.45) 14px, transparent 16px),
+        linear-gradient(180deg, #3b1636 0%, #241736 45%, #161029 100%);
+      background-size: 210px 125px, 240px 140px, 225px 130px, 250px 145px, 230px 135px, 220px 130px, 100% 100%;
+      animation: roseBreeze 7.5s ease-in-out infinite;
+    }
+
+    @keyframes roseBreeze {
+      0%, 100% { transform: translateX(0px) skewX(0deg); }
+      50% { transform: translateX(8px) skewX(0.7deg); }
+    }
+
+    .falling-rose {
+      position: fixed;
+      top: -32px;
+      font-size: clamp(1.15rem, 2vw, 1.65rem);
+      opacity: 0.82;
+      pointer-events: none;
+      z-index: 2;
+      animation: roseFall var(--fall-dur, 11s) linear infinite;
+      animation-delay: var(--fall-delay, 0s);
+    }
+
+    @keyframes roseFall {
+      0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.88; }
+      88% { opacity: 0.88; }
+      100% {
+        transform: translate3d(var(--drift-x, 85px), 105vh, 0) rotate(300deg);
+        opacity: 0;
+      }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Kotak Utama Transparan Bernuansa Pink Lucu */
+    .app-container {
+      width: 100%;
+      max-width: 980px;
+      background: var(--pink-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--pink-border);
+      border-radius: 34px;
+      box-shadow: var(--shadow-pink);
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: rgba(255, 192, 224, 0.24);
+      border-bottom: 1.5px dashed rgba(249, 168, 212, 0.45);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .top-tag {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #ffe4f1;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 192, 224, 0.28);
+      color: #fff0f7;
+      border: 1.5px solid rgba(249, 168, 212, 0.6);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover,
+    .pill-btn.active,
+    .pill-btn.playing {
+      background: rgba(244, 114, 182, 0.45);
+      border-color: #fbcfe8;
+      color: #ffffff;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, #f472b6, #fb7185, #fbcfe8);
+      transition: width 0.35s ease;
+    }
+
+    .slides-viewport {
+      position: relative;
+      min-height: 580px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      padding: 34px 40px 28px;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(255, 192, 224, 0.32);
+      border: 1px solid rgba(249, 168, 212, 0.55);
+      color: #ffe4f1;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2 {
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 2.75rem);
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(131, 24, 67, 0.45);
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      color: #ffe4f1;
+      text-shadow: 0 2px 12px rgba(131, 24, 67, 0.4);
+    }
+
+    p {
+      line-height: 1.72;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+    }
+
+    .hero-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* Kotak Transparan Pink Lucu */
+    .pink-transparent-panel {
+      background: var(--pink-glass-strong);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 30px 32px;
+      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Slide 2: Background Foto Dia dengan Lapisan Pink Transparan */
+    .wishes-photo-canvas {
+      position: relative;
+      min-height: 430px;
+      margin-top: 8px;
+      border-radius: 26px;
+      border: 1.5px solid var(--pink-border);
+      background-image: var(--wish-bg-photo);
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 26px;
+    }
+
+    .wishes-photo-canvas::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(244, 114, 182, 0.14) 0%,
+        rgba(131, 24, 67, 0.42) 55%,
+        rgba(64, 14, 42, 0.72) 100%
+      );
+    }
+
+    .wishes-content-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 22px 26px;
+      border-radius: 22px;
+      background: rgba(255, 192, 224, 0.34);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(249, 168, 212, 0.65);
+    }
+
+    .wishes-long-text {
+      color: #fff5fa;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    /* Slide 3: Ucapan Wanita Cantik di Bawah Judul + Langsung Foto Saja */
+    .pretty-woman-wish {
+      color: #ffe4f1;
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .raw-four-photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    .raw-four-photos img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+      border: 2px solid rgba(249, 168, 212, 0.72);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Slide 4: Our Memories Transparan Pink */
+    .memory-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .memory-story-card {
+      display: grid;
+      grid-template-columns: 215px 1fr;
+      gap: 22px;
+      align-items: center;
+      background: rgba(255, 192, 224, 0.28);
+      border: 1.5px solid rgba(249, 168, 212, 0.5);
+      border-radius: 22px;
+      padding: 16px;
+    }
+
+    .memory-story-card img {
+      width: 215px;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      border: 1.5px solid rgba(249, 168, 212, 0.65);
+    }
+
+    .memory-title {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .memory-text {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+      margin: 0;
+    }
+
+    /* Slide 5 & 6: Transparan Pink Lucu */
+    .letter-sign {
+      margin-top: 16px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .encouragement-box {
+      background: var(--pink-glass-strong);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 32px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .quote-main {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .quote-sub {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 192, 224, 0.32);
+      color: #ffffff;
+      border: 1.5px solid rgba(249, 168, 212, 0.75);
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(244, 114, 182, 0.48);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Footer Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px 26px;
+      border-top: 1.5px dashed rgba(249, 168, 212, 0.45);
+      background: rgba(255, 192, 224, 0.22);
+      gap: 12px;
+    }
+
+    .btn-nav {
+      background: rgba(255, 192, 224, 0.28);
+      color: #ffffff;
+      border: 1.5px solid rgba(249, 168, 212, 0.65);
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: rgba(244, 114, 182, 0.45);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(249, 168, 212, 0.42);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 26px;
+      background: #f472b6;
+    }
+
+    @media (max-width: 680px) {
+      .top-bar {
+        padding: 12px 20px;
+      }
+      .slide {
+        padding: 26px 22px 20px;
+      }
+      .pink-transparent-panel,
+      .wishes-photo-canvas,
+      .wishes-content-overlay,
+      .encouragement-box {
+        padding: 20px;
+      }
+      .wishes-photo-canvas {
+        min-height: 380px;
+      }
+      .raw-four-photos {
+        grid-template-columns: 1fr;
+      }
+      .raw-four-photos img {
+        height: 220px;
+      }
+      .memory-story-card {
+        grid-template-columns: 1fr;
+        padding: 14px;
+        gap: 12px;
+      }
+      .memory-story-card img {
+        width: 100%;
+        height: 190px;
+      }
+      .controls {
+        padding: 16px 22px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Latar Belakang Bergerak: Langit Ketenangan Malam & Perkebunan Bunga Mawar Indah -->
+  <div class="rose-night-bg" id="roseNightBg" aria-hidden="true">
+    <div class="night-stars"></div>
+    <div class="crescent-moon"></div>
+    <div class="night-mist"></div>
+    <div class="rose-garden-field"></div>
+  </div>
+
+  <!-- Media Latar Belakang Kustom (Video / Foto / GIF pilihanmu sendiri) -->
+  <video class="custom-bg-media active" id="customBgVideo" src="tulip2.mp4" autoplay loop muted playsinline></video>
+  <img class="custom-bg-media" id="customBgImage" alt="Background kustom" />
+  <input type="file" id="bgFileInput" accept="video/*,image/*" hidden />
+
+  <!-- Kelopak Mawar Berjatuhan di Malam Hari -->
+  <div aria-hidden="true">
+    <span class="falling-rose" style="left: 9%; --fall-dur: 11s; --fall-delay: 0s; --drift-x: 75px;">🌹</span>
+    <span class="falling-rose" style="left: 25%; --fall-dur: 13s; --fall-delay: -3s; --drift-x: 105px;">🌸</span>
+    <span class="falling-rose" style="left: 47%; --fall-dur: 10.5s; --fall-delay: -6s; --drift-x: 70px;">🥀</span>
+    <span class="falling-rose" style="left: 69%; --fall-dur: 12.5s; --fall-delay: -2s; --drift-x: 90px;">🌹</span>
+    <span class="falling-rose" style="left: 86%; --fall-dur: 14s; --fall-delay: -8s; --drift-x: 100px;">✨</span>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="app-container">
+    <div class="top-bar">
+      <span class="top-tag">🌹 Midnight Rose Edition</span>
+      <div class="top-actions">
+        <button class="pill-btn active" id="themeMalamBtn" type="button">🌙 Mawar Malam</button>
+        <button class="pill-btn" id="themeSenjaBtn" type="button">🌷 Mawar Senja</button>
+        <button class="pill-btn" id="themeEmbunBtn" type="button">💜 Mawar Embun</button>
+        <button class="pill-btn" id="uploadBgBtn" type="button">🎬 Ganti Video/Foto</button>
+        <button class="music-btn pill-btn" id="musicBtn" type="button" aria-pressed="false">
+          <span id="musicIcon">🎵</span>
+          <span id="musicLabel">Musik: OFF</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="slides-viewport">
+      <!-- Slide 1: Welcome -->
+      <section class="slide active" data-slide="0">
+        <span class="badge">Slide 1 dari 6 • Awoooo ayanggg</span>
+        <div class="pink-transparent-panel">
+          <span class="hero-emoji">🎂🌹✨</span>
+          <h1>Selamat Ulang Tahun, Sayangkuuuu!</h1>
+          <p>
+            ayangggggggggggggg, tebakk hari ini hari apaaa? hihii iya kamuu hari ini ulang taunn sayang tepat dihari ini kamuu bertambah usiaa dan ini hari yg spesial buat kamuuu, kemarinn kan aku udaa ngucapin ulang taun dibudaya kamuu tapi dihari ulang taun ini bedaa, aku mau ngasi sesuatu yg spesial yg bener bener aku buat sendirii hihii cumaa maapp yaa kalo yg aku kasi ini terkesan biasa ajaa huhuuuu aku cumaa mau berusaha ngasi yg terbaik buat kamuuu dan tentunya dengan usaha aku sendiri 🥹
+          </p>
+          <p>
+            jangan lupa liat ke next slide yaa sayangg, dibacaa pelan pelann jugaaa yaaaa sayang hihiii 🫶❤️
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: Birthday Wishes -->
+      <section class="slide" data-slide="1">
+        <span class="badge">Slide 2 dari 6 • Birthday Wishes</span>
+        <div class="wishes-photo-canvas">
+          <div class="wishes-content-overlay">
+            <h2>Birthday Wishes buat kamuu dari aku 🌟</h2>
+            <p class="wishes-long-text">
+              Selamatt ulang taunnn cantiknyaaa akuuu, tepat dihari inii hari dimana seseorang yg sangat berarti dihidup akuu dilahirin ke dunia, aku gatauu yaaa gimana hidup kamu sebelum aku kenal sama kamuuu tapi setelah aku kenal kamu dan ngejalanin hubungan ini aku jadi tauuu kalo semisal sebelum ada akuu kamu uda ngejalanin hari hari yg berat bgt, kamu punya banyak beban yg berat yg seharusnya seorang cewe yg lucuuuu, cantikk, baik, gemesinn kaya kamuuu ga memikul semua beban ituu, aku gatauu yaa keknya kalo semisal orang lain ada diposisii kamuuu orang itu bakal nyerah deh tapi kamuuu berbedaa, kamu beranii ngelewatin semua ituuu bahkan sampe kamu ada dititik sekarang, kamuu selalu sedii ketika ngadepin semua ituu, kamu selalu capee ketikaa masalaa ituu selalu dateng ke kamuu jgn pernaa ngerasa kalo kamu berjuang sendiri yaa sayangg, selama aku masi dikasi kesempatan buat nemenin kamuuu, aku pengen jadi bagian disetiap cerita kamuu mau itu sedii ataupun seneng, aku bakal selaluuu nemenin kamu dalem kondisi apapunn bahkann ketikaa dunia lagii jahat jahatnya sama kamuu, aku bakal tetep jadi seseorang yg meluk kamuuu dan ada disebelah kamuu buat support kamuuu, soo kalo ada apa apaa selalu libatin aku yaa sayangg aku cowomuuu sekarang hihiii, oh iyaaa aku berdoaa semogaa diumur kamu yg sekarang iniii kamu selalu dikasi kesehatan, dilancarin semua kerjaan kamu begitupun rejeki kamuu yg makin mengalir semoga keinginan kamuu yg belum kamu capai diumur kamu yg sebelumnya bisa tercapai diumur kamu yg sekarang dan akuu berdoaa jugaa semogaa diumur kamu yg sekarang kamuu lebii banyak ngerasain tawa bahagia dibanding sedinyaaa dan aku berdoa jugaa semoga aku masi dikasi kesempatan kedepanya buat nemenin kamu ngelewatin banyak momen momen maupun itu momen seneng ataupun sedii, nemenin kamuu difase seneng atau sedii yg terkadang ngebuat diri kamu cape atau kewalahan ngadepin semua ituu, ngusap air mata kamuu ketika kamuu sedii, meluk kamu dalem keadaan kamu lagi sediii dan tetepp ada disisi kamuu dalem keadaan apapun, gapernaaa bosen bosenya aku bilangg maaciiii karnaa kamu udaa berani ngelewatin semuaa fase fase berat ituu sayangg, semoga hal berat yg kamu alamin itu berakhir diumurmu yg sebelumnya dan diumurmu yg sekarang kamu lebi banyak dapetin momen momen indah, kamuu wanita yg hebattt sayangg wanita lain belum tentu kuatt ada diposisi kamuuu, akuu banggaa bgt samaa kamuuuu jgn pernaa takut melangkah ya sayangg kamu lagi diperjalanan buat menuju sesuatu yg indah diujung sana dan kamu harus yakinn kalo suatu saat nanti kamu bakal nyampe dititik yg indah itu, aku sala satuu orang yg bakal selalu support kamuu dan pengen ngeliat kamu sehat dan bahagiaa selalu, ngeapresiasi usaha kamu sekecil apapun ituuu dan aku gapernaa bosen bosenya ngingetin ini, selaluu jaga dirii dimanapun kamu beradaa yaa sayangg, jaga kesehatan kamuu jgn bandel bandell apalagi dihari ulang taun kamu ini kamu lagi sakit huhuuuuuu sediii, mam sama minum air putinya dijaga jugaaa karna kamuu lagi sakit hari iniii mam obatnya jangan kelewat ya sayanggg, ga bolee nyakitin diri sendiri, kamu harus nyayangin diri kamuu sendiri selayaknya kamu nyayangin aku dan orang orang sekitar tersayang kamuuu dan yg terpenting apaa? selaluuu prioritasin diri kamu dibanding orang lain sayang dan aku mau bilang sama yg kaya kemarin, aku beruntung bgt bisaa kenal sama wanita secantii sekuat kamu sebaik kamuuuu selucu kamuuu segemesinn kamuu dan dikasii kesempatann buat mencintai dan menyayangii kamu dengan segala kekurangan aku ini, sekalii lagii selamat ulang taunn sayangnya akuu, bayiknyaa akuuuuu, tetepp jadi diri kamu sendiri yaa sayangg, aku harap diumur kamu yg sekarang membawa lebii banyak alasan kamu buat tersenyummm dan bahagiaa, aku sayanggg bgt sama kamuu, i love u more than u know sayang peyukkkkk jauuuuuu cantiiiiiii jgn sedii sediii terussss yaaaa, aku gamau ngeliat kamu sedii teruss huhuuuu, aku maunya ngeliat kamu happyy teruss hihiii mwaaaaa 🥹🤗🫶❤️
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Ucapan Wanita Cantik di Bawah Judul + Langsung Foto Saja -->
+      <section class="slide" data-slide="2">
+        <span class="badge">Slide 3 dari 6 pap cantiiinyaa aku  </span>
+        <h2> beberapaa fotoo cantiiinyaa akuu hihii 📸</h2>
+        <p class="pretty-woman-wish">
+          Selamat ulang taunn buat wanitakuu yg paling cantik, lucu, imut, gemesinnn, baikk yg selalu bikin dunia terasa lebih indah pas kamu senyum hihii. 🌹💖
+        </p>
+        <div class="raw-four-photos">
+          <img src="ayang1.png" alt="Foto dia 1" />
+          <img src="ayang2.jpg" alt="Foto dia 2" />
+          <img src="ayang5.jpg" alt="Foto dia 3" />
+          <img src="ayang4.jpg" alt="Foto dia 4" />
+        </div>
+      </section>
+
+      <!-- Slide 4: Our Memories -->
+      <section class="slide" data-slide="3">
+        <span class="badge">Slide 4 dari 6 • Our Memories</span>
+        <h2>Our Memories 🫶</h2>
+        <div class="memory-cards">
+          <div class="memory-story-card">
+            <img src="momen1.png" alt="Foto kenangan 1" />
+            <div>
+              <span class="memory-title">🌹 Obrolan Pertama kita setelah kamuu nganggep aku abang hihii</span>
+              <p class="memory-text">
+                dichat inii pertama kalinya kamuu manggil akuu abang dan disituu aku happy bgt hihii dan dimomen itu jugaa aku tauu kalo semisal kamu punya hari hari yg berat yg kamu lewatinnn huhuuu sediiii, oiyaaa aku galupaa jugaa kamu pertama kali chat aku pas kamu ngucapin aku ulang taun dan disitu aku happy bgt, kamu disitu ngerasa kasian ke aku karna dimomen spesial gituu aku malaa sendiri tapi percayalah aku emang kaya gituu dari dulu dan aku uda terbiasa sendiri hihii terakhir aku diucapin orang orang mungkin adaa 4 taun yg lalu setelah ituu aku ngelewatin momen momen ulang taun itu sendiri bahkan aku ngelewatin fase fase terberat aku bener bener sendiri jadi aku uda terbiasa karna hal ituu tapi kamu jangan khawatir cowo kamu kuat sayangg makanya cowo kamu bisa ada dititik sekarang bahkan sekuat sekarang dan jujur aku seneng bgt ketika kamu ngucapin ituu, maacii yaa sayangggggg, mwaaaaaa 🫶💖 
+              </p>
+            </div>
+          </div>
+          <div class="memory-story-card">
+            <img src="momen2.png" alt="Foto kenangan 2" />
+            <div>
+              <span class="memory-title">🌙 Call pertamaa kalii kitaa yg penuh kesan </span>
+              <p class="memory-text">
+                dimomen kita yg keduaa inii pas kita pertama kali call, aku gapunya ssan pas pertama kali kita call jadi aku pake fotoo roblox kita ajaa yaaa hihii, pas dimomen ituu jujur aku aga nervous kenapa? karnaa kamu tiba tiba mau ngajak call aku dengan sifat aku yg dingin dan gabisa banyak ngomong ini jujur itu ngebuat aku takut, bahkan aku bilang langsung juga ke kamu kalo semisal aku gabanyak ngomong karna takut ngerasa jenuh ke kamunya huhuu tapi diposisi itu kamu ngeyakinin aku dengan bilang gapapaa koo yg akhirnya kita call dari malem ampe pagi, disituu kita tuker cerita bareng buat pertama kalinya, ketawa ketawa barengg oh iyaa aku galupaa yaa dimomen pertama kali kita call ituu kamu godain aku yg bener bener godain u know laa ya sayang godain apa wkwkw lutuuuu, kita ngobrol panjang lebar dan aku nyaman bgt dengerin cerita kamuuu makanya ketika kamu cerita aku selalu diem ngeliatin kamuu, aku lagi ngeliatin dunia aku lagi cerita hihii dan dimomen itu jugaa aku pertama kali ditinggalin sama kamu karna kamu ketiduran, disaat aku cerita panjang taunya kamu tidur wkwk tapi aku senengg ngeliat kamu ketiduran gituuu berartii kamu nyaman dengerin aku ceritaa aww 💖
+              </p>
+            </div>
+          </div>
+          <div class="memory-story-card">
+            <img src="momen3.png" alt="Foto kenangan 3" />
+            <div>
+              <span class="memory-title">💖 Momen momen yg kita lewatin bareng</span>
+              <p class="memory-text">
+                dan yaaa kita bareng ampe sekarang bahkan kita punya hubungan jujur aku ganyangkaa ajaa bisa ngejalanin hubungan ini bahkan udaa sama kamuuu sampe sekarang semogaa kita bisa bareng dalem waktu yg lama yaa sayangg hihii, udaa lumayan banyak momen momen yg kita lewatin bareng, mulai dari nge game bareng, bikin konten, ketawa ketawa bareng, cerita ceritaa bareng, dengerin keluh kisah kita masing masing, sedii bareng bareng, seneng bareng bareng pokonya banyak bgt momen momen yg kita lewatin bareng bareng tapi percayalahh sayang aku sangatt menikmatiii semua momen ituu mau itu momen sedii mauu itu momen happy, meski kita jarang bgt ada momen buat kita berduaa huhuuuuu aku sangat menikmati semua momen itu asal sama kamuu aku bakal selalu happy apalagi ketika aku dengerin dunia aku lagi cerita, lagi ketawa happy itu ngebuat diri aku senengg bgtt, kita pertahanin hubungan ini bareng bareng yaa sayang semoga kita bisa bareng dalem waktu yg lamaa hihii, happy selaluu yaa buat kamu sayanggg no nooo sedi sediiii terus hihii, mwaaaaaa 🫶💖
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: -->
+      <section class="slide" data-slide="4">
+        <span class="badge">Slide 5 dari 6 </span>
+        <h2>pesen buat kamuu darii akuu 💌</h2>
+        <div class="pink-transparent-panel">
+          <p>Awooooo sayangkuuu 🤗💖</p>
+          <p>
+            sebelumnya aku mau bilangg maaciii karna kamu sudaa hadir di dunia ini dan jadi sala satu bagian yg terindah dalam hidupkuu, ketika kamuu hadir dihidup akuu hidupku jadi berwarnaa yg awalnya full item sekarang jadi berwarna, aku mungkin belum bisa memahami kamu sepenuhnya tapi aku selalu berusaha yg terbaik buat kamuu, maacii jugaa kamu selalu peduli tentang hal hal sekecil apapun yg aku rasain, ketikaa aku lagi ga baik baik aja kamu selalu mastiin itu dengan nanya ke aku ''ayangg kamu kenapa?'' jujurr aku happy karna kamu selalu pengen ngeliat aku baik baik aja dan aku seneng ketikaa diperhatiin kaya gituuu, maacii yaa sayangg kamu uda sayang ke cowoo yg banyak kurangnya inii 🥹
+          </p>
+          <p>
+            sayang, aku tauu aku bukan pasangan yg sempurna, aku bukan seseorang pasangan yg bisa ngasi banyak kebahagiaan ke kamuu tapi aku selalu berusahaa yg terbaik buat kamu, ada kalanya aku ngelakuin kesalahan, ada kalanya aku nyakitin perasaan kamu dengan ucapan aku dan ada kalanya jugaa sikap aku yg belum bisa ngebuat diri kamu ngerasa dicintai sebagai mana mestinyaa, tapi satu hal yg perlu kamu tauu, perasaanku ke kamuu selalu tulus dari pertama kali ketemu kamu sampe kapanpun akan selalu gituu, aku masi terus belajar setiap harinya bagaimana cara mencintai kamu dengan lebii baik, memahami kamuu dalam segala hal dan menjadi seseorang yg bisa kamu jadiin tempat pulang ketikaa dunia terasa melelahkan, aku ga pengen nemenin kamu ketika kamu seneng doang aku pengen nemenin kamu disemua kondisi bahkan aku pengen jadi seseorang yg tetep ada ketika kamu sedang ga baik baik aja, seseorang yg bisa dengerin keluh kesah kamu tanpa menghakimi kamu, meluk kamuu ketika kamu ngerasa takut, ngusap air mata kamu ketika kamu nangis dan ngingetin kamu kalo semisal kamu ga harus selalu terlihat kuat didepan akuu 🤗💖
+          </p>
+          <p> sayang, aku ga bisa ngejanjiin kalo semisal kedepanya semua bakal mudah, tapi selama kita masi sama sama dan mau berusaha, saling ngejaga dan saling memilih, aku pengen terus memperjuangin hubungan ini, maaciiii sudaa jadi bagian dari hidup akuu, maaciii jugaa buat setiap perhatian kecil, setiap tawa, setiap cerita dan setiap waktu yg kamu kasii ke akuu, mungkin buatmuu itu hal yg sederhana tapi buat aku semuanya punya arti yg begitu besar, aku harap kamu gapernaa ngeraguin betapa berharganya diri kamu, jangan perna ngerasa bahwa kamu kurang ya sayang, jgn terlalu keras sama diri kamu sendiri dan jangan lupa buat bahagia, aku pengen ngeliat kamu tumbuh, berhasil, dapetin semua hal yg kamu impikan dan menjalani kehidupan yg penuh kebahagiaan, tetaplah jadi diri kamu sendiri ya sayang, semoga kita masi punya banyak waktu buat saling mencintaii, banyak kesempatan buat saling ngebahagiain dan banyak cerita indah yg bisa kita kenang bersama buat kedepanya 🤗🫶💖</p>
+          <div class="letter-sign">with all my love, ur fav person the one and only bee ganteng meski ga ganteng sii hehe, mwaa sayangg 🫶❤️</div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Kata-Kata Romantis & Penyemangat -->
+      <section class="slide" data-slide="5">
+        <span class="badge">Slide 6 dari 6 • akhir dari akuu</span>
+        <span class="hero-emoji">🌹💖✨</span>
+        <h2>Buat Kamu yang Selalu Hebat 💖</h2>
+        <div class="encouragement-box">
+          <p class="quote-main" id="quoteMain">
+            "Kamu ga harus selalu sempurna setiap hari, cukup terus melangkah pelan pelan dan berhati hatii, aku bakal selalu ada di samping kamuu buat support kamu mengapresiasi hal sekecil apapun yg kamu lakuin."
+          </p>
+          <p class="quote-sub" id="quoteSub">
+            Selamat ulang tahun sayangkuu cintakuu maniskuu bayikuuuuu duniakuuuu cantikuuuu hihiiiim setiap impian kamuu layak buat diperjuangin dan aku bangga bangettttt sama proses kamu sampai titik inii 🤗🫶❤️.
+          </p>
+          <div class="action-row">
+            <button class="btn-secondary" id="nextQuoteBtn" type="button">
+            <button class="btn-primary" id="celebrateBtn" type="button">Kirim Peluk &amp; Konfeti 🎉</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="controls" aria-label="Navigasi slide">
+      <button class="btn-nav" id="prevBtn" type="button" disabled>← Sebelumnya</button>
+      <div class="dots" id="dotsContainer"></div>
+      <button class="btn-nav" id="nextBtn" type="button">Selanjutnya →</button>
+    </nav>
+  </main>
+
+  <script>
+    // Navigasi 6 Slide
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsContainer = document.getElementById("dotsContainer");
+    const progressFill = document.getElementById("progressFill");
+
+    let currentIndex = 0;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dot" + (idx === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Ke slide ${idx + 1}`);
+      dot.addEventListener("click", () => goToSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(document.querySelectorAll(".dot"));
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      currentIndex = index;
+
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle("active", idx === currentIndex);
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentIndex);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === slides.length - 1;
+      progressFill.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+    }
+
+    prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") goToSlide(currentIndex - 1);
+      if (e.key === "ArrowRight") goToSlide(currentIndex + 1);
+    });
+
+    // Ganti-Ganti Background Sendiri (Tema Langit Malam Mawar + Upload Video/Foto Sendiri)
+    const roseNightBg = document.getElementById("roseNightBg");
+    const themeMalamBtn = document.getElementById("themeMalamBtn");
+    const themeSenjaBtn = document.getElementById("themeSenjaBtn");
+    const themeEmbunBtn = document.getElementById("themeEmbunBtn");
+    const uploadBgBtn = document.getElementById("uploadBgBtn");
+    const bgFileInput = document.getElementById("bgFileInput");
+    const customBgVideo = document.getElementById("customBgVideo");
+    const customBgImage = document.getElementById("customBgImage");
+
+    const themeButtons = [themeMalamBtn, themeSenjaBtn, themeEmbunBtn];
+    let currentObjectUrl = null;
+
+    function selectBgTheme(themeName, activeBtn) {
+      customBgVideo.classList.remove("active");
+      customBgImage.classList.remove("active");
+      customBgVideo.pause();
+
+      roseNightBg.classList.remove("theme-senja", "theme-embun");
+      if (themeName === "senja") roseNightBg.classList.add("theme-senja");
+      if (themeName === "embun") roseNightBg.classList.add("theme-embun");
+
+      themeButtons.forEach((btn) => btn.classList.remove("active"));
+      if (activeBtn) activeBtn.classList.add("active");
+    }
+
+    themeMalamBtn.addEventListener("click", () => selectBgTheme("malam", themeMalamBtn));
+    themeSenjaBtn.addEventListener("click", () => selectBgTheme("senja", themeSenjaBtn));
+    themeEmbunBtn.addEventListener("click", () => selectBgTheme("embun", themeEmbunBtn));
+
+    uploadBgBtn.addEventListener("click", () => bgFileInput.click());
+
+    bgFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (currentObjectUrl) {
+        URL.revokeObjectURL(currentObjectUrl);
+      }
+      currentObjectUrl = URL.createObjectURL(file);
+      themeButtons.forEach((btn) => btn.classList.remove("active"));
+
+      if (file.type.startsWith("video/")) {
+        customBgImage.classList.remove("active");
+        customBgVideo.src = currentObjectUrl;
+        customBgVideo.classList.add("active");
+        customBgVideo.play().catch(() => {});
+      } else if (file.type.startsWith("image/")) {
+        customBgVideo.classList.remove("active");
+        customBgVideo.pause();
+        customBgImage.src = currentObjectUrl;
+        customBgImage.classList.add("active");
+      }
+    });
+
+    // Kata-Kata Romantis & Penyemangat di Slide 6
+    const quotes = [
+      {
+        main: '"Kamu nggak harus selalu sempurna setiap hari—cukup terus melangkah pelan-pelan, dan aku bakal selalu ada di sampingmu buat menyemangati."',
+        sub: "Selamat ulang tahun, sayang. Setiap impianmu layak diperjuangkan, dan aku bangga banget sama prosesmu sampai titik ini."
+      },
+      {
+        main: '"Kalau dunia lagi berisik dan bikin capek, pulanglah ke pelukan dan cerita-cerita kita. Kamu jauh lebih kuat dari yang kamu kira."',
+        sub: "Semoga di umur baru ini, segala lelahmu diganti kabar baik dan rasa damai yang tahan lama."
+      },
+      {
+        main: '"Dari semua hal indah yang pernah terjadi, memilih saling mendukung dan bertahan bareng kamu adalah favoritku."',
+        sub: "Semangat terus ngejar targetmu ya! Aku selalu jadi suporter nomor satu di barisan paling depan."
+      }
+    ];
+
+    let quoteIdx = 0;
+    const quoteMain = document.getElementById("quoteMain");
+    const quoteSub = document.getElementById("quoteSub");
+    const nextQuoteBtn = document.getElementById("nextQuoteBtn");
+    const celebrateBtn = document.getElementById("celebrateBtn");
+
+    nextQuoteBtn.addEventListener("click", () => {
+      quoteIdx = (quoteIdx + 1) % quotes.length;
+      quoteMain.textContent = quotes[quoteIdx].main;
+      quoteSub.textContent = quotes[quoteIdx].sub;
+    });
+
+    // Musik Latar dari File Audio Sendiri
+const musicBtn = document.getElementById("musicBtn");
+const musicIcon = document.getElementById("musicIcon");
+const musicLabel = document.getElementById("musicLabel");
+const bgMusicAudio = new Audio("shapeof.mp3");
+bgMusicAudio.loop = true;
+bgMusicAudio.preload = "auto";
+
+let isPlaying = false;
+
+async function startMusic() {
+  if (!bgMusicAudio) return;
+  try {
+    await bgMusicAudio.play();
+    isPlaying = true;
+    musicBtn.classList.add("playing");
+    musicBtn.setAttribute("aria-pressed", "true");
+    musicIcon.textContent = "🎶";
+    musicLabel.textContent = "Musik: ON";
+  } catch (err) {
+    // Tetap aman jika browser menahan autoplay sebelum interaksi
+  }
+}
+
+function stopMusic() {
+  if (!bgMusicAudio) return;
+  bgMusicAudio.pause();
+  isPlaying = false;
+  musicBtn.classList.remove("playing");
+  musicBtn.setAttribute("aria-pressed", "false");
+  musicIcon.textContent = "🎵";
+  musicLabel.textContent = "Musik: OFF";
+}
+
+musicBtn.addEventListener("click", () => {
+  if (isPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+});
+
+let autoStartedOnce = false;
+document.addEventListener("pointerdown", () => {
+  if (!autoStartedOnce && !isPlaying) {
+    autoStartedOnce = true;
+    startMusic();
+  }
+}, { once: true });
+
+    // Efek Konfeti
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animationId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ["#f472b6", "#fb7185", "#fbcfe8", "#fef08a", "#c084fc"];
+      particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        w: 6 + Math.random() * 7,
+        h: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 3,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.2
+      }));
+
+      if (animationId) cancelAnimationFrame(animationId);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let activeCount = 0;
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.spin;
+
+        if (p.y < canvas.height + 20) {
+          activeCount++;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+      }
+
+      if (activeCount > 0) {
+        animationId = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    celebrateBtn.addEventListener("click", () => {
+      launchConfetti();
+      if (!isPlaying) {
+        startMusic();
+      }
+    });
+  </script>
+</body>
+</html>
